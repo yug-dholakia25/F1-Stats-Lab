@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore Formula 1 statistics, race results, drivers, teams and history.">
+
+    <title>F1 Stats Lab</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span class="logo-mark">F1</span>
+            <div>
+                <h2>STATS LAB</h2>
+                <small>DATA & ANALYTICS</small>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-heading">MAIN</p>
+
+            <a href="#home" class="nav-link active">Dashboard</a>
+            <a href="#drivers" class="nav-link">Drivers</a>
+            <a href="#teams" class="nav-link">Teams</a>
+            <a href="#podiums" class="nav-link">Podiums</a>
+            <a href="#dnfs" class="nav-link">DNFs</a>
+            <a href="#calendar" class="nav-link">Race Calendar</a>
+            <a href="#laps-led" class="nav-link">Laps Led</a>
+
+            <p class="nav-heading">TOOLS</p>
+
+            <a href="#compare" class="nav-link">Driver Comparison</a>
+            <a href="#search-section" class="nav-link">Search</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-card">
+                <span class="red-dot"></span>
+                <div>
+                    <strong>F1 Stats Lab</strong>
+                    <small>Formula 1 Data Explorer</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">FORMULA 1 ANALYTICS</p>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="topbar-controls">
+
+                <select id="year" aria-label="Select season"></select>
+
+                <button id="refreshBtn" class="refresh-btn">
+                    Refresh
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <section id="home" class="section">
+
+            <div class="welcome-card">
+
+                <div>
+                    <p class="eyebrow">THE WORLD OF FORMULA 1</p>
+                    <h2>Race data.<br>Beyond the track.</h2>
+                    <p class="welcome-text">
+                        Explore drivers, teams, podiums, race statistics
+                        and Formula 1 history.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">
+                    F1
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Season</p>
+                    <h2 id="statSeason">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Drivers</p>
+                    <h2 id="statDrivers">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Teams</p>
+                    <h2 id="statTeams">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Races</p>
+                    <h2 id="statRaces">--</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="drivers" class="section">
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">SEASON OVERVIEW</p>
+                    <h2>Driver Standings</h2>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>POS</th>
+                            <th>DRIVER</th>
+                            <th>TEAM</th>
+                            <th>POINTS</th>
+                            <th>WINS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="driversTable">
+                        <tr><td colspan="5">Loading...</td></tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <section id="teams" class="section">
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">CONSTRUCTOR CHAMPIONSHIP</p>
+                    <h2>Team Standings</h2>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>POS</th>
+                            <th>TEAM</th>
+                            <th>POINTS</th>
+                            <th>WINS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="teamsTable">
+                        <tr><td colspan="4">Loading...</td></tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <section id="podiums" class="section">
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">RACE RESULTS</p>
+                    <h2>Podium Archive</h2>
+                </div>
+            </div>
+
+            <div id="podiumList" class="podium-list">
+                Loading podiums...
+            </div>
+
+        </section>
+
+
+        <section id="dnfs" class="section">
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">RACE RELIABILITY</p>
+                    <h2>DNF Statistics</h2>
+                </div>
+            </div>
+
+            <div class="two-column">
+
+                <div class="panel">
+
+                    <h3>Driver DNFs</h3>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>DRIVER</th>
+                                    <th>DNFs</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dnfDrivers">
+                                <tr><td colspan="2">Loading...</td></tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>Team DNFs</h3>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TEAM</th>
+                                    <th>DNFs</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dnfTeams">
+                                <tr><td colspan="2">Loading...</td></tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="calendar" class="section">
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">RACE WEEKENDS</p>
+                    <h2>Race Calendar</h2>
+                </div>
+            </div>
+
+            <div id="calendarList" class="calendar-list">
+                Loading calendar...
+            </div>
+
+        </section>
+
+
+        <section id="laps-led" class="section">
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">RACE PACE</p>
+                    <h2>Laps Led</h2>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>POS</th>
+                            <th>DRIVER</th>
+                            <th>LAPS LED</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lapsLedTable">
+                        <tr><td colspan="3">Loading...</td></tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <section id="compare" class="section">
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">HEAD TO HEAD</p>
+                    <h2>Driver Comparison</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <div class="comparison-controls">
+
+                    <select id="compareDriver1">
+                        <option value="">Select Driver 1</option>
+                    </select>
+
+                    <select id="compareDriver2">
+                        <option value="">Select Driver 2</option>
+                    </select>
+
+                    <button id="compareBtn" class="primary-btn">
+                        Compare
+                    </button>
+
+                </div>
+
+                <div class="two-column comparison-names">
+
+                    <div>
+                        <h3 id="compareName1">Driver 1</h3>
+                    </div>
+
+                    <div>
+                        <h3 id="compareName2">Driver 2</h3>
+                    </div>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STAT</th>
+                                <th>DRIVER 1</th>
+                                <th>DRIVER 2</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="compareTable">
+                            <tr>
+                                <td colspan="3">
+                                    Select two drivers to compare.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="search-section" class="section">
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">EXPLORE</p>
+                    <h2>Search</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <p>Search drivers and teams in the selected season.</p>
+
+                <div class="search-controls">
+
+                    <input
+                        id="globalSearchInput"
+                        type="text"
+                        placeholder="Enter driver or team name..."
+                    >
+
+                    <button id="globalSearchBtn" class="primary-btn">
+                        Search
+                    </button>
+
+                </div>
+
+                <div id="globalSearchResults"></div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>F1 Stats Lab · Formula 1 data explorer</p>
+            <p>Data availability depends on the external data provider.</p>
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
